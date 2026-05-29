@@ -1,0 +1,21 @@
+{
+	email admin@fusioncyber.co
+}
+
+apply.fusioncyber.co, cyberbootcamp.uky.edu {
+	encode gzip
+
+	reverse_proxy kentucky-university.vercel.app {
+		header_up Host kentucky-university.vercel.app
+		header_up X-Forwarded-Host {host}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+
+		# Health check
+		health_uri /
+		health_interval 30s
+	}
+
+	# Pass original host to app for awareness
+	header X-Original-Host {host}
+}
